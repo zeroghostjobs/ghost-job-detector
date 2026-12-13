@@ -1,0 +1,81 @@
+{
+  "version": "1.0.0",
+  "description": "Open-source heuristic ruleset for detecting ghost jobs (stale, evergreen, or aggregator-reposted listings). Maintained by ZeroGhostJobs.com.",
+  "thresholds": {
+    "fresh_max_days": 14,
+    "caution_max_days": 30,
+    "stale_days": 45,
+    "very_stale_days": 90
+  },
+  "aggregator_domains": [
+    "linkedin.com",
+    "indeed.com",
+    "glassdoor.com",
+    "ziprecruiter.com",
+    "monster.com",
+    "careerbuilder.com",
+    "simplyhired.com",
+    "jooble.org",
+    "talent.com",
+    "adzuna.com",
+    "lensa.com",
+    "jobgether.com"
+  ],
+  "direct_ats_domains": [
+    "jobs.ashbyhq.com",
+    "boards.greenhouse.io",
+    "job-boards.greenhouse.io",
+    "jobs.lever.co",
+    "apply.workable.com",
+    "jobs.smartrecruiters.com",
+    "jobs.personio.de",
+    "jobs.personio.com",
+    "recruitee.com",
+    "breezy.hr",
+    "pinpointhq.com"
+  ],
+  "red_flag_phrases": [
+    {
+      "pattern": "evergreen|always looking for|building a talent pool|pipeline role|future opportunities",
+      "weight": 25,
+      "reason": "Evergreen / talent-pipeline phrasing (often no immediate headcount)"
+    },
+    {
+      "pattern": "continuous recruitment|ongoing recruitment|accepting applications year-round",
+      "weight": 25,
+      "reason": "Continuous recruitment boilerplate"
+    },
+    {
+      "pattern": "reposted\\s+\\d+\\s+(day|week|month)",
+      "weight": 20,
+      "reason": "Listing explicitly marked as reposted"
+    },
+    {
+      "pattern": "confidential client|stealth client|on behalf of our client|leading global",
+      "weight": 15,
+      "reason": "Third-party agency / anonymous client listing"
+    },
+    {
+      "pattern": "multiple locations|various locations|anywhere in the world",
+      "weight": 10,
+      "reason": "Overly broad location scope (common in resume-harvesting posts)"
+    }
+  ],
+  "green_flag_phrases": [
+    {
+      "pattern": "salary|compensation|\\$[0-9]{2,3},?[0-9]{3}|€[0-9]{2,3},?[0-9]{3}",
+      "weight": -10,
+      "reason": "Transparent compensation / salary range listed"
+    },
+    {
+      "pattern": "reporting to|reports directly to|hiring manager",
+      "weight": -10,
+      "reason": "Specific reporting line / team context provided"
+    },
+    {
+      "pattern": "interview process|hiring process|step 1|technical screen",
+      "weight": -10,
+      "reason": "Concrete interview process described"
+    }
+  ]
+}
