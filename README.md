@@ -32,7 +32,18 @@ Studies estimate **20%–40% of job postings on major aggregators** are "ghost j
 
 ## Quick Start
 
-No `pip install` needed — uses Python 3 standard library only:
+**Option 1 — One-line install (no dependencies, Python 3.9+):**
+
+```bash
+# Run directly with uvx
+uvx --from git+https://github.com/zeroghostjobs/ghost-job-detector.git ghost-job-detector --url "https://jobs.ashbyhq.com/linear/<job-id>"
+
+# Or install globally via pip
+pip install git+https://github.com/zeroghostjobs/ghost-job-detector.git
+ghost-job-detector --url "https://jobs.ashbyhq.com/linear/<job-id>"
+```
+
+**Option 2 — Clone & run directly (stdlib only, no install needed):**
 
 ```bash
 git clone https://github.com/zeroghostjobs/ghost-job-detector.git
